@@ -18,26 +18,26 @@ class MainPage extends GetView<MainController> {
         type: BottomNavigationBarType.fixed,
         selectedItemColor: Get.theme.primaryColor,
         unselectedItemColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.trending_up),
-            label: '行情',
+            icon: const Icon(Icons.trending_up),
+            label: 'market'.tr,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.star),
-            label: '自选',
+            icon: const Icon(Icons.star),
+            label: 'portfolio'.tr,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.account_balance),
-            label: '交易',
+            icon: const Icon(Icons.account_balance),
+            label: 'trading'.tr,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.newspaper),
-            label: '资讯',
+            icon: const Icon(Icons.newspaper),
+            label: 'news'.tr,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: '我的',
+            icon: const Icon(Icons.person),
+            label: 'profile'.tr,
           ),
         ],
       )),

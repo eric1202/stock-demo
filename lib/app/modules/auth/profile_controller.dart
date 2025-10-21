@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../services/localization_service.dart';
+import '../../theme/app_theme.dart';
 
 class ProfileController extends GetxController {
   // final StorageService _storageService = Get.find<StorageService>();
@@ -87,10 +89,10 @@ class ProfileController extends GetxController {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('选择主题', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text('select_theme'.tr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             ListTile(
-              title: const Text('浅色主题'),
+              title: Text('light_theme'.tr),
               leading: const Icon(Icons.light_mode),
               onTap: () {
                 _changeTheme('light');
@@ -98,7 +100,7 @@ class ProfileController extends GetxController {
               },
             ),
             ListTile(
-              title: const Text('深色主题'),
+              title: Text('dark_theme'.tr),
               leading: const Icon(Icons.dark_mode),
               onTap: () {
                 _changeTheme('dark');
@@ -106,7 +108,7 @@ class ProfileController extends GetxController {
               },
             ),
             ListTile(
-              title: const Text('跟随系统'),
+              title: Text('system_theme'.tr),
               leading: const Icon(Icons.settings),
               onTap: () {
                 _changeTheme('system');
@@ -120,8 +122,8 @@ class ProfileController extends GetxController {
   }
   
   void _changeTheme(String theme) {
-    // _storageService.saveThemeMode(theme);
-    Get.snackbar('成功', '主题已切换');
+    AppTheme.setThemeMode(theme);
+    Get.snackbar('success'.tr, 'theme_changed'.tr);
   }
   
   // 通知设置
@@ -131,7 +133,35 @@ class ProfileController extends GetxController {
   
   // 语言设置
   void languageSettings() {
-    Get.snackbar('提示', '语言设置功能开发中');
+    final localizationService = Get.find<LocalizationService>();
+    Get.bottomSheet(
+      Container(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('language_settings'.tr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 16),
+            ListTile(
+              title: Text('chinese'.tr),
+              leading: const Icon(Icons.language),
+              onTap: () {
+                localizationService.changeLanguage('zh_CN');
+                Get.back();
+              },
+            ),
+            ListTile(
+              title: Text('english'.tr),
+              leading: const Icon(Icons.language),
+              onTap: () {
+                localizationService.changeLanguage('en_US');
+                Get.back();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
   }
   
   // 使用帮助

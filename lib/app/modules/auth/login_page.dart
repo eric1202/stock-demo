@@ -32,14 +32,14 @@ class LoginPage extends GetView<LoginController> {
               
               // 标题
               Text(
-                '股票助手',
+                'app_name'.tr,
                 style: Get.theme.textTheme.headlineLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                '专业的股票投资工具',
+                'professional_stock_tool'.tr,
                 style: Get.theme.textTheme.bodyLarge?.copyWith(
                   color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
@@ -51,10 +51,10 @@ class LoginPage extends GetView<LoginController> {
                 children: [
                   TextField(
                     controller: controller.usernameController,
-                    decoration: const InputDecoration(
-                      labelText: '用户名/手机号',
-                      prefixIcon: Icon(Icons.person),
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: 'username'.tr,
+                      prefixIcon: const Icon(Icons.person),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -62,7 +62,7 @@ class LoginPage extends GetView<LoginController> {
                     controller: controller.passwordController,
                     obscureText: controller.isPasswordHidden.value,
                     decoration: InputDecoration(
-                      labelText: '密码',
+                      labelText: 'password'.tr,
                       prefixIcon: const Icon(Icons.lock),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -91,7 +91,7 @@ class LoginPage extends GetView<LoginController> {
                               height: 20,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Text('登录'),
+                          : Text('login'.tr),
                     ),
                   ),
                   
@@ -103,11 +103,11 @@ class LoginPage extends GetView<LoginController> {
                     children: [
                       TextButton(
                         onPressed: controller.register,
-                        child: const Text('注册账号'),
+                        child: Text('register'.tr),
                       ),
                       TextButton(
                         onPressed: controller.forgotPassword,
-                        child: const Text('忘记密码'),
+                        child: Text('forgot_password'.tr),
                       ),
                     ],
                   ),

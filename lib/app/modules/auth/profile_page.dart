@@ -9,7 +9,7 @@ class ProfilePage extends GetView<ProfileController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('我的'),
+        title: Text('profile'.tr),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
